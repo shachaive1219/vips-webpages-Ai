@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIPS - My No.1 Steakhouse</title>
+  <!-- Font Awesome 아이콘 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <!-- 분리된 CSS 연결 -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 좌측 사이드바 (모바일/태블릿에서는 상단 바) -->
+  <header>
+    <div class="header-top">
+      <h1 class="logo">
+        <a href="#">
+          <span class="logo-main">VIPS</span>
+          <span class="logo-sub">MY NO.1 STEAKHOUSE</span>
+        </a>
+      </h1>
+      <button type="button" id="mobileMenuBtn" aria-label="메뉴 열기">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="header-menu" id="headerMenu">
+      <ul id="gnb">
+        <li><a href="#"><i class="fa fa-cutlery"></i>STEAK</a></li>
+        <li><a href="#"><i class="fa fa-leaf"></i>SALAD BAR</a></li>
+        <li><a href="#"><i class="fa fa-star-half-o"></i>SEASONAL</a></li>
+        <li><a href="#"><i class="fa fa-bullhorn"></i>EVENT</a></li>
+        <li><a href="#"><i class="fa fa-id-card-o"></i>MEMBERSHIP</a></li>
+        <li><a href="#"><i class="fa fa-map-marker"></i>STORE</a></li>
+      </ul>
+
+      <div class="header-bottom">
+        <ul id="sns">
+          <li><a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a></li>
+          <li><a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a></li>
+          <li><a href="#" aria-label="YouTube"><i class="fa fa-youtube-play"></i></a></li>
+          <li><a href="#" aria-label="Kakao"><i class="fa fa-comment"></i></a></li>
+        </ul>
+        <div class="snsSet">
+          <a href="#">ABOUT</a>
+          <span>|</span>
+          <a href="#">CONTACT</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 상단 유틸리티 바 -->
+  <nav>
+    <div class="util-left">
+      <a href="#">Sign up for VIPS News</a>
+      <a href="#">KOR <i class="fa fa-caret-down"></i></a>
+    </div>
+    <div class="util-right">
+      <a href="#">Log in or Register</a>
+      <span>|</span>
+      <a href="#">Reservation</a>
+    </div>
+  </nav>
+
+  <!-- 메인 반응형 그리드 영역 (12개 패널) -->
+  <section>
+    <!-- 1. 메인 스테이크 (데스크톱 2x2 확장) -->
+    <article class="panel-large" data-title="Premier Ribeye Steak" data-desc="최상급 꽃등심을 직화로 구워 육즙을 가둔 빕스 시그니처 스테이크입니다.">
+      <div class="bg bg1">
+        <span>Premier Steak</span>
+      </div>
+    </article>
+
+    <!-- 2. 멤버십 텍스트 패널 -->
+    <article data-title="VIPS Mania Membership" data-desc="빕스 매니아 전용 상시 할인 혜택과 생일 축하 스테이크 쿠폰을 만나보세요.">
+      <div class="txt bg-burgundy">
+        <i class="fa fa-arrow-right"></i>
+        <p>
+          <strong>VIPS Membership</strong><br />
+          <em>Enjoy exclusive dining benefits, seasonal gifts, and special birthday rewards all year round.</em>
+        </p>
+      </div>
+    </article>
+
+    <!-- 3. 예약 텍스트 패널 -->
+    <article data-title="Table Reservation" data-desc="원하는 매장과 방문 시간을 미리 예약하고 대기 없이 편리하게 이용하세요.">
+      <div class="txt bg-cream">
+        <i class="fa fa-spin fa-refresh"></i>
+        <p><strong>Reservation</strong></p>
+      </div>
+    </article>
+
+    <!-- 4. 이벤트 이미지 패널 -->
+    <article data-title="Season Special Event" data-desc="제휴 카드 최대 30% 할인 및 시즌 한정 프로모션 안내입니다.">
+      <div class="bg bg2">
+        <span>Event</span>
+      </div>
+    </article>
+
+    <!-- 5. 런치 이미지 패널 -->
+    <article data-title="Weekday Lunch Bar" data-desc="평일 런치 타임에 합리적인 가격으로 즐기는 다채로운 샐러드 바 메뉴입니다.">
+      <div class="bg bg3">
+        <span>Lunch</span>
+      </div>
+    </article>
+
+    <!-- 6. 브랜드 스토리 (데스크톱 2x1 가로 확장) -->
+    <article class="panel-wide" data-title="Fresh Salad Bar Story" data-desc="매일 아침 엄선한 신선한 제철 채소와 셰프의 레시피로 완성한 프리미엄 샐러드 바를 경험하세요.">
+      <div class="txt bg-burgundy">
+        <i class="fa fa-arrow-right"></i>
+        <p>
+          <strong>Fresh Salad Bar Story</strong><br />
+          <em>Farm-fresh ingredients, chef-crafted hot dishes, and artisanal desserts prepared fresh every morning.</em>
+        </p>
+      </div>
+    </article>
+
+    <!-- 7. 채끝 스테이크 이미지 패널 -->
+    <article data-title="Sirloin Steak" data-desc="담백하고 고소한 풍미가 일품인 빕스 클래식 채끝 등심 스테이크입니다.">
+      <div class="bg bg4">
+        <span>Steak</span>
+      </div>
+    </article>
+
+    <!-- 8. 핫 메뉴 텍스트 패널 -->
+    <article data-title="Hot Menu & BBQ" data-desc="폭립, 치킨, 화덕 피자 등 남녀노소 모두가 좋아하는 빕스 인기 핫 디쉬입니다.">
+      <div class="txt bg-burgundy">
+        <i class="fa fa-arrow-right"></i>
+        <p>
+          <strong>Hot Menu</strong><br />
+          <em>Signature BBQ pork ribs, wood-fired pizza, and warm seasonal platters straight from the kitchen.</em>
+        </p>
+      </div>
+    </article>
+
+    <!-- 9. 디너 이미지 패널 -->
+    <article data-title="Dinner & Wine Pairing" data-desc="풍성한 디너 샐러드 바와 무제한 와인·생맥주 페어링을 즐겨보세요.">
+      <div class="bg bg5">
+        <span>Dinner</span>
+      </div>
+    </article>
+
+    <!-- 10. 키즈 이미지 패널 -->
+    <article data-title="Kids Friendly Menu" data-desc="어린이 고객을 위한 영양 만점 전용 메뉴와 달콤한 디저트 존입니다.">
+      <div class="bg bg6">
+        <span>Kids</span>
+      </div>
+    </article>
+
+    <!-- 11. 테이크아웃 텍스트 패널 -->
+    <article data-title="VIPS To-Go & Delivery" data-desc="집에서도 레스토랑의 감동을 그대로! 스테이크와 파스타 픽업 및 배달 서비스입니다.">
+      <div class="txt bg-cream">
+        <i class="fa fa-arrow-right"></i>
+        <p>
+          <strong>Take-Out</strong><br />
+          <em>Bring the VIPS steakhouse experience home with our curated To-Go boxes.</em>
+        </p>
+      </div>
+    </article>
+
+    <!-- 12. 샐러드 이미지 패널 -->
+    <article data-title="Garden Fresh Salad" data-desc="신선한 채소와 슈퍼푸드, 수제 드레싱이 어우러진 웰빙 샐러드 섹션입니다.">
+      <div class="bg bg7">
+        <span>Salad</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 메뉴 상세 보기 모달 -->
+  <div id="menuModal" class="modal">
+    <div class="modal-content">
+      <button type="button" id="closeModal" class="modal-close">&times;</button>
+      <h2 id="modalTitle">메뉴 제목</h2>
+      <p id="modalDesc">메뉴 설명</p>
+    </div>
+  </div>
+
+  <!-- 현재 반응형 화면 크기 확인용 배지 -->
+  <div id="viewportBadge">Desktop</div>
+
+  <!-- 분리된 JS 연결 -->
+  <script src="js/main.js"></script>
+</body>
+</html>

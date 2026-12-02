@@ -1,0 +1,515 @@
+@charset "utf-8";
+
+/* 기본 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  background-color: #111;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   1. 좌측 고정 사이드바 (<header>)
+========================================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background-color: #141414;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 25px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.logo a {
+  display: block;
+  text-align: center;
+  border: 2px solid #8b151b;
+  background-color: #6e0d12;
+  padding: 14px 10px;
+}
+
+.logo-main {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  line-height: 1;
+}
+
+.logo-sub {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #f3d5a5;
+  margin-top: 5px;
+}
+
+#mobileMenuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.header-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  margin-top: 40px;
+}
+
+#gnb li {
+  margin-bottom: 18px;
+}
+
+#gnb li a {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #d4b483;
+  transition: color 0.3s, transform 0.3s;
+}
+
+#gnb li a i {
+  width: 26px;
+  font-size: 16px;
+  color: #b8292f;
+}
+
+#gnb li a:hover {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.header-bottom {
+  text-align: center;
+}
+
+#sns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+#sns li a {
+  color: #999;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+#sns li a:hover {
+  color: #f3d5a5;
+}
+
+.snsSet {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.snsSet span {
+  margin: 0 6px;
+}
+
+.snsSet a:hover {
+  color: #fff;
+}
+
+/* =========================================
+   2. 상단 유틸리티 바 (<nav>)
+========================================= */
+nav {
+  margin-left: 240px;
+  height: 40px;
+  background-color: #1c1c1c;
+  border-bottom: 1px solid #2c2c2c;
+  padding: 0 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #aaa;
+  transition: margin-left 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.util-left a {
+  margin-right: 18px;
+}
+
+.util-right span {
+  margin: 0 8px;
+  color: #555;
+}
+
+/* =========================================
+   3. 메인 그리드 영역 (<section> & <article>)
+========================================= */
+section {
+  margin-left: 240px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 260px;
+  transition: margin-left 0.3s ease;
+}
+
+article {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* 데스크톱 전용 비대칭 타일 확장 */
+.panel-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.panel-wide {
+  grid-column: span 2;
+}
+
+/* 이미지 패널 스타일 (.bg) */
+.bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.6s ease;
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.1) 60%);
+}
+
+article:hover .bg {
+  transform: scale(1.07);
+}
+
+.bg span {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 30px;
+  font-weight: 300;
+  color: #fff;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s ease;
+}
+
+.panel-large .bg span {
+  top: 25px;
+  right: 30px;
+  bottom: auto;
+  font-size: 56px;
+}
+
+article:hover .bg span {
+  transform: translateY(-4px);
+}
+
+/* 로컬 img 폴더 이미지 연결 (파일이 없을 경우 우측 온라인 사진으로 자동 대체됨) */
+.bg1 { background-image: url('../img/bg1.jpg'), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80'); }
+.bg2 { background-image: url('../img/bg2.jpg'), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'); }
+.bg3 { background-image: url('../img/bg3.jpg'), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80'); }
+.bg4 { background-image: url('../img/bg4.jpg'), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80'); }
+.bg5 { background-image: url('../img/bg5.jpg'), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80'); }
+.bg6 { background-image: url('../img/bg6.jpg'), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80'); }
+.bg7 { background-image: url('../img/bg7.jpg'), url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'); }
+
+/* 텍스트 패널 스타일 (.txt) */
+.txt {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.bg-burgundy {
+  background-color: #7a1217;
+  color: #fff;
+}
+
+.bg-burgundy:hover {
+  background-color: #96171d;
+}
+
+.bg-cream {
+  background-color: #f3e5ab;
+  color: #3d2b1f;
+}
+
+.bg-cream:hover {
+  background-color: #f7ecc1;
+}
+
+.txt i {
+  position: absolute;
+  bottom: 22px;
+  right: 25px;
+  font-size: 28px;
+  opacity: 0.4;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+article:hover .txt i {
+  opacity: 0.9;
+  transform: translateX(5px);
+}
+
+.txt strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.txt em {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* =========================================
+   4. 모달 & 뷰포트 모니터 배지
+========================================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #1e1e1e;
+  border: 1px solid #8b151b;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  border-radius: 6px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  color: #f3d5a5;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.modal-content p {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#viewportBadge {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid #d4b483;
+  color: #f3d5a5;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 20px;
+  z-index: 150;
+  pointer-events: none;
+}
+
+/* =========================================
+   5. 반응형 미디어 쿼리 (핵심 설계 구간)
+========================================= */
+
+/* [노트북 구간: 1024px ~ 1279px] -> 사이드바 축소, 3열 그리드 */
+@media screen and (max-width: 1279px) {
+  header {
+    width: 200px;
+    padding: 30px 18px;
+  }
+  nav, section {
+    margin-left: 200px;
+  }
+  section {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
+  }
+  .panel-wide {
+    grid-column: span 1;
+  }
+}
+
+/* [태블릿 구간: 768px ~ 1023px] -> 상단 가로 내비게이션 전환, 2열 그리드 */
+@media screen and (max-width: 1023px) {
+  header {
+    position: sticky;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 20px;
+    border-right: none;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .logo a {
+    padding: 8px 14px;
+  }
+  .logo-main {
+    font-size: 22px;
+  }
+  .logo-sub {
+    display: none;
+  }
+  .header-menu {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0;
+    margin-left: 20px;
+  }
+  #gnb {
+    display: flex;
+    gap: 16px;
+  }
+  #gnb li {
+    margin-bottom: 0;
+  }
+  #gnb li a i {
+    display: none;
+  }
+  .header-bottom {
+    display: none;
+  }
+  nav, section {
+    margin-left: 0;
+  }
+  section {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 230px;
+  }
+  .panel-large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .panel-large .bg span {
+    top: auto;
+    bottom: 18px;
+    font-size: 36px;
+  }
+}
+
+/* [모바일 구간: 767px 이하] -> 햄버거 토글 메뉴, 1열 카드 스택 */
+@media screen and (max-width: 767px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #mobileMenuBtn {
+    display: block;
+  }
+  .header-menu {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #2a2a2a;
+  }
+  .header-menu.open {
+    display: flex;
+  }
+  #gnb {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  #gnb li a i {
+    display: inline-block;
+  }
+  .header-bottom {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+  }
+  nav {
+    display: none;
+  }
+  section {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+  .panel-large {
+    grid-column: span 1;
+  }
+  .bg span {
+    font-size: 26px !important;
+  }
+}
